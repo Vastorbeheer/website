@@ -150,8 +150,15 @@ h3 { font-size: 22px; }
 /* Oproep */
 .oproep { background: var(--donker-vlak); color: var(--ivoor); padding: 72px 0; }
 .oproep .container { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
-.oproep h2 { color: var(--ivoor); font-size: clamp(26px, 3.6vw, 38px); max-width: 22ch; }
-.oproep h2 span { color: var(--champagne); }
+.oproep h2 { color: var(--ivoor); font-size: clamp(26px, 3.6vw, 38px); }
+.oproep h2 .accent { color: var(--champagne); }
+
+/* Koppen: vaste regelafbreking (op de telefoon mag de tekst gewoon doorlopen) */
+@media (min-width: 600px) {
+  .een-regel, .opening h1.een-regel { white-space: nowrap; max-width: none; }
+  .over h2.een-regel { font-size: clamp(24px, 3.15vw, 40px); }
+  .oproep h2 .regel { display: block; white-space: nowrap; }
+}
 
 /* Contact */
 .contact .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -163,6 +170,14 @@ h3 { font-size: 22px; }
 .gegevens dd { margin: 0; overflow-wrap: anywhere; }
 .gegevens a { text-decoration: none; border-bottom: 1px solid var(--lijn); }
 .contact .uitleg p { margin: 18px 0 0; }
+
+/* Huurdersportaal (Bloxs) */
+.menu a.menu-portaal { border: 1px solid rgba(232, 211, 162, 0.5); padding: 7px 16px; color: var(--champagne); }
+.menu a.menu-portaal:hover { background: var(--champagne); border-color: var(--champagne); color: var(--nachtblauw); }
+.contact .portaal { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--lijn); }
+.contact .portaal .label { margin: 0; }
+.contact .portaal p:not(.label) { margin: 12px 0 24px; }
+.contact .portaal .knop:hover { background: var(--koptekst); border-color: var(--koptekst); color: var(--bg); }
 
 /* Voet */
 .voet { background: var(--voet); color: #C5CCD6; padding: 40px 0; font-size: 15px; }
@@ -189,4 +204,24 @@ h3 { font-size: 22px; }
   .opening .sier { display: none; }
   .kop .logo img { height: 48px; }
   .persoon { padding: 28px 24px; }
+}
+
+/* Privacyverklaring */
+.verklaring .container { max-width: 760px; }
+.verklaring p { margin: 0 0 18px; }
+.verklaring h2 { font-size: clamp(24px, 3.4vw, 30px); margin: 52px 0 16px; }
+.verklaring h3 { font-family: var(--tekst); font-weight: 600; font-size: 19px; color: var(--koptekst); margin: 28px 0 8px; }
+.verklaring ul { margin: 0 0 18px; padding-left: 22px; }
+.verklaring li { margin-bottom: 6px; }
+.verklaring .datum { color: var(--label); font-size: 15px; letter-spacing: 0.04em; }
+
+/* Contactpagina: namen en kop "Huren, een melding of een vraag." op één regel */
+@media (min-width: 600px) and (max-width: 820px) {
+  .uitleg h2.een-regel { font-size: min(4.5vw, calc((100vw - 90px) / 19)); }
+  html[lang="en"] .uitleg h2.een-regel { font-size: min(4.5vw, calc((100vw - 90px) / 23)); }
+}
+@media (min-width: 821px) {
+  .persoon h2.een-regel { font-size: clamp(20px, calc(3.7vw - 10px), 34px); }
+  .uitleg h2.een-regel { font-size: clamp(18px, calc(2.7vw - 3px), 29px); }
+  html[lang="en"] .uitleg h2.een-regel { font-size: clamp(16px, calc(2.27vw - 2.5px), 24px); }
 }
