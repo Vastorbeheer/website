@@ -1,4 +1,4 @@
-/* Licht/donker-knop. Zonder eigen keuze volgt de site de instelling van het apparaat. */
+/* Licht/donker-knop. Zonder eigen keuze toont de site de donkere weergave. */
 (function () {
   var root = document.documentElement;
   function systeemDonker() {
@@ -24,6 +24,23 @@
       root.setAttribute("data-theme", nieuw);
       try { localStorage.setItem("vastor-thema", nieuw); } catch (e) {}
       zetLabel(knop);
+    });
+  });
+})();
+
+/* Voorstel 'minder plat': blokken rustig laten infaden zodra ze in beeld komen. */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("met-beweging");
+  document.addEventListener("DOMContentLoaded", function () {
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add("zichtbaar"); io.unobserve(i.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".over .container > div, .diensten h2, .kaart, .oproep .container > *, .persoon, .uitleg, .verklaring h2").forEach(function (el, n) {
+      el.classList.add("beweeg");
+      el.style.transitionDelay = (n % 3) * 0.08 + "s";
+      io.observe(el);
     });
   });
 })();

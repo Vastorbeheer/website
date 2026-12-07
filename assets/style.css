@@ -225,3 +225,69 @@ h3 { font-size: 22px; }
   .uitleg h2.een-regel { font-size: clamp(18px, calc(2.7vw - 3px), 29px); }
   html[lang="en"] .uitleg h2.een-regel { font-size: clamp(16px, calc(2.27vw - 2.5px), 24px); }
 }
+
+/* ================================================================
+   Voorstel 'minder plat' (07-12-2026): diepte, beeld en beweging.
+   Alles hieronder kan in één keer weg om terug te gaan naar de oude stijl.
+   ================================================================ */
+:root { --schaduw: 0 20px 44px -26px rgba(19, 35, 58, 0.45); }
+:root[data-theme="dark"] { --schaduw: 0 20px 44px -24px rgba(0, 0, 0, 0.75); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --schaduw: 0 20px 44px -24px rgba(0, 0, 0, 0.75); } }
+
+/* Opening: zachte messing gloed achter het beeldmerk */
+.opening { position: relative; isolation: isolate; }
+.opening::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 45% 70% at 82% 70%, rgba(168, 134, 79, 0.20), transparent 70%),
+              linear-gradient(180deg, transparent 65%, rgba(0, 0, 0, 0.22)); }
+.opening .sier { opacity: 0.9; }
+
+/* Over ons: beeld met verschoven messing kader */
+.over .beeld { position: relative; box-shadow: var(--schaduw); }
+.over .beeld::before { content: ""; position: absolute; inset: 0; transform: translate(18px, 18px); border: 1px solid var(--messing); z-index: -1; }
+.over > .container > div:last-child { position: relative; isolation: isolate; }
+
+/* Wat we doen: kaarten met icoon, schaduw en een klein beetje beweging */
+.kaart { box-shadow: var(--schaduw); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.kaart:hover { transform: translateY(-5px); box-shadow: 0 28px 54px -26px rgba(19, 35, 58, 0.55); }
+.kaart .icoon { width: 40px; height: 40px; color: var(--messing); margin-bottom: 20px; }
+
+/* Oproep: dun messing kader en het beeldmerk als watermerk */
+.oproep { position: relative; overflow: hidden; isolation: isolate; border-top: 1px solid rgba(168, 134, 79, 0.5); }
+.oproep::after { content: ""; position: absolute; z-index: -1; left: -60px; top: 50%; transform: translateY(-50%);
+  width: 420px; aspect-ratio: 4 / 3; background: url("beeldmerk-op-blauw.svg") no-repeat center / contain; opacity: 0.06; }
+
+/* Contact: personen met diepte */
+.persoon { box-shadow: var(--schaduw); }
+.knop { transition: background 0.25s ease, color 0.25s ease; }
+
+/* Rustig infaden bij scrollen (alleen met JavaScript, en niet als iemand minder beweging wil) */
+.met-beweging .beweeg { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1); }
+.met-beweging .beweeg.zichtbaar { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .met-beweging .beweeg { opacity: 1; transform: none; transition: none; }
+  .kaart { transition: none; }
+}
+@media (max-width: 820px) { .over .beeld::before { transform: translate(10px, 10px); } }
+
+/* Voorstel 'minder plat', aangescherpt voor de donkere weergave (standaard sinds 07-12-2026) */
+.opening::before { background: radial-gradient(ellipse 50% 75% at 85% 75%, rgba(168, 134, 79, 0.30), transparent 70%),
+                                radial-gradient(ellipse 40% 50% at 10% 0%, rgba(217, 222, 229, 0.06), transparent 70%),
+                                linear-gradient(180deg, transparent 65%, rgba(0, 0, 0, 0.28)); }
+.kaart { position: relative; background: linear-gradient(180deg, rgba(232, 211, 162, 0.07), transparent 55%), var(--kaart);
+  border: 1px solid rgba(168, 134, 79, 0.28); border-top: 3px solid var(--lijn); }
+.kaart:hover { border-color: rgba(232, 211, 162, 0.55); box-shadow: 0 0 0 1px rgba(232, 211, 162, 0.18), 0 30px 60px -28px rgba(0, 0, 0, 0.85); }
+.kaart .icoon { width: 60px; height: 60px; padding: 13px; border: 1px solid var(--messing); border-radius: 50%;
+  color: var(--champagne); background: rgba(168, 134, 79, 0.10); }
+:root[data-theme="light"] .kaart .icoon { color: var(--messing-donker); }
+.diensten { position: relative; overflow: hidden; isolation: isolate; }
+.diensten::before { content: ""; position: absolute; z-index: -1; right: -80px; top: -40px; width: 560px; aspect-ratio: 4 / 3;
+  background: url("beeldmerk-op-blauw.svg") no-repeat center / contain; opacity: 0.05; }
+.over .beeld { border: 1px solid rgba(168, 134, 79, 0.35); }
+.oproep::after { opacity: 0.10; }
+.persoon { background: linear-gradient(180deg, rgba(232, 211, 162, 0.06), transparent 50%), var(--persoon); border: 1px solid rgba(168, 134, 79, 0.25); border-top: 3px solid var(--lijn); }
+:root[data-theme="light"] .kaart, :root[data-theme="light"] .persoon { background: var(--kaart); }
+:root[data-theme="light"] .persoon { background: var(--persoon); }
+@media (max-width: 820px) {
+  .opening .sier { display: block; width: 300px; right: -70px; bottom: -60px; opacity: 0.35; }
+  .diensten::before { width: 380px; }
+}
